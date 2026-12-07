@@ -7,3 +7,6 @@
 
 /* Chapter 01: a single anime still, moved only by scroll. */
 #luffy .stage{background:#071827;overflow:hidden;isolation:isolate}#luffy .luffy-still{position:absolute;left:50%;top:50%;width:min(90vw,1100px);height:auto;max-height:82svh;object-fit:contain;transform:translate(-50%,calc(-50% + var(--rise,1)*70svh));z-index:1;pointer-events:none}#luffy .story{z-index:3}#luffy .hint{z-index:4}.reduced #luffy .luffy-still{transform:translate(-50%,-50%)}
+
+/* Transparent cutout: keep the composition centered and move it up from below. */
+#luffy .luffy-still{width:min(100vw,1250px);max-height:90svh;transform:translate(-50%,calc(-50% + var(--rise,1)*100svh));filter:none;transition:none}#luffy .stage{background:radial-gradient(ellipse at center,#263c50,#071827 75%)}.reduced #luffy .luffy-still{transform:translate(-50%,-50%)}
