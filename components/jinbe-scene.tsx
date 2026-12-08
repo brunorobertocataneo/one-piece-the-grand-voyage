@@ -3,28 +3,9 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { AnimeWaves } from '@/components/anime-waves'
 
 gsap.registerPlugin(ScrollTrigger)
-
-// Anime-style breaking wave: a row of crests whose lips roll forward and hook back in.
-function crest(n: number, y0: number, h: number, phase: number) {
-  const w = 1600 / n
-  let d = `M0 ${y0}`
-  for (let i = 0; i < n; i++) {
-    const x = i * w
-    const hh = h * (0.8 + 0.4 * Math.abs(Math.sin(i * 1.7 + phase)))
-    const p = (a: number, b: number) => `${(x + a * w).toFixed(1)} ${(y0 - b * hh).toFixed(1)}`
-    d += ` C${p(0.3, 0)} ${p(0.45, 1)} ${p(0.72, 1)} C${p(0.92, 1)} ${p(0.98, 0.62)} ${p(0.86, 0.5)}`
-    d += ` C${p(0.78, 0.44)} ${p(0.74, 0.62)} ${p(0.8, 0.66)} C${p(0.86, 0.4)} ${p(0.92, 0.08)} ${p(1, 0)}`
-  }
-  return `${d} V1000 H0 Z`
-}
-
-const WAVES = [
-  { d: crest(5, 170, 120, 0.6), top: '#2f9fc4', bottom: '#0b3f5c' },
-  { d: crest(4, 190, 150, 2.1), top: '#3fc0e0', bottom: '#0f5578' },
-  { d: crest(3, 210, 190, 1.2), top: '#6fdcf0', bottom: '#12699a' },
-]
 
 export function JinbeScene() {
   const section = useRef<HTMLElement>(null)
@@ -76,21 +57,7 @@ export function JinbeScene() {
         <div className="story-copy"><span className="story-quote">A FORÇA DE UM MAR SEM FRONTEIRAS</span><p>Timoneiro dos Chapéus de Palha e mestre do karatê dos homens-peixe, Jinbe luta por um mundo onde todos possam navegar lado a lado.</p><span className="story-end">O MAR É GRANDE O BASTANTE PARA TODOS <span>↗</span></span></div>
       </div>
       <div className="scene-bottom"><span>O SONHO DE UM TIMONEIRO</span><span>10 / 10</span></div>
-      <div className="jinbe-wave" aria-hidden="true">
-        {WAVES.map((wave, i) => (
-          <svg key={i} className="jinbe-wave-layer" viewBox="0 0 1600 1000" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id={`jinbe-wave-${i}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0.05" stopColor={wave.top} />
-                <stop offset="0.5" stopColor={wave.bottom} />
-              </linearGradient>
-            </defs>
-            <path d={wave.d} fill={`url(#jinbe-wave-${i})`} />
-            <path d={wave.d} className="jinbe-wave-shine" transform="translate(0 26)" />
-            <path d={wave.d} className="jinbe-wave-foam" />
-          </svg>
-        ))}
-      </div>
+      <AnimeWaves id="jinbe-wave" className="jinbe-wave" layerClassName="jinbe-wave-layer" />
     </section>
   )
 }

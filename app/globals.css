@@ -229,10 +229,11 @@ h1 > span:first-of-type { color: var(--gold); }
 .jinbe-water span:nth-child(2) { left: 15%; right: 15%; bottom: 12%; border-color: rgba(92,211,236,.5); }
 .jinbe-water span:nth-child(3) { left: 25%; right: 25%; bottom: 20%; }
 .jinbe-wave { position: absolute; z-index: 6; inset: 0; pointer-events: none; overflow: hidden; }
-.jinbe-wave-layer { position: absolute; left: -10%; bottom: -8%; width: 120%; height: 125%; overflow: visible; }
-.jinbe-wave-layer path { vector-effect: non-scaling-stroke; }
-.jinbe-wave-shine { fill: none; stroke: rgba(190,245,255,.45); stroke-width: 5; stroke-dasharray: 60 28 14 28; }
-.jinbe-wave-foam { fill: none; stroke: #f4feff; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 10px rgba(140,230,250,.7)); }
+.jinbe-wave-layer { left: -10%; bottom: -8%; width: 120%; height: 125%; }
+.anime-wave { position: absolute; overflow: visible; }
+.anime-wave path { vector-effect: non-scaling-stroke; }
+.anime-wave-shine { fill: none; stroke: rgba(190,245,255,.45); stroke-width: 5; stroke-dasharray: 60 28 14 28; }
+.anime-wave-foam { fill: none; stroke: #f4feff; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 10px rgba(140,230,250,.7)); }
 .voyage-finale { min-height: 55svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; background: var(--ink); color: var(--paper); }
 .voyage-finale span, .voyage-finale a { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .2em; }
 .voyage-finale p { margin: 0; font-family: var(--font-display), sans-serif; font-size: clamp(44px, 7vw, 90px); line-height: 1; }
@@ -254,19 +255,18 @@ h1 > span:first-of-type { color: var(--gold); }
 .merry-sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 72% 26%, #405e64 0%, #172d36 32%, #07161b 72%); }
 .merry-sky::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #07161b 0%, transparent 46%); }
 .merry-opening { top: 23%; }
-.merry-ocean { position: absolute; z-index: 1; inset: 64% -12% 0; background: linear-gradient(180deg, #29515a 0%, #102c37 42%, #07161b 100%); overflow: hidden; }
-.merry-ocean i { position: absolute; left: -10%; width: 120%; height: 18%; border-top: 2px solid #77b6bb65; border-radius: 50%; transform: rotate(-3deg); }
-.merry-ocean i:nth-child(1) { top: 12%; }
-.merry-ocean i:nth-child(2) { top: 33%; transform: rotate(3deg); }
-.merry-ocean i:nth-child(3) { top: 57%; }
+.merry-wave-layer { left: -10%; width: 120%; height: 30%; bottom: -2%; z-index: 1; }
+.merry-wave-layer:nth-child(1) { bottom: 9%; }
+.merry-wave-layer:nth-child(2) { bottom: 4%; }
+.merry-wave-layer:nth-child(3) { z-index: 3; }
 .merry-art { position: absolute; z-index: 2; inset: 6% 8% 17%; display: grid; place-items: center; pointer-events: none; }
-.merry-art svg { display: block; width: 100%; height: 100%; max-width: 1120px; overflow: visible; filter: drop-shadow(0 16px 20px #0008); }
-.merry-story { position: absolute; z-index: 3; inset: auto 6% 11%; display: flex; justify-content: space-between; align-items: end; gap: 30px; text-shadow: 0 2px 20px #000, 0 2px 8px #000; }
+.merry-art img { display: block; width: 100%; height: 100%; max-width: 1120px; object-fit: contain; filter: drop-shadow(0 16px 20px #0008); }
+.merry-story { position: absolute; z-index: 4; inset: auto 6% 11%; display: flex; justify-content: space-between; align-items: end; gap: 30px; text-shadow: 0 2px 20px #000, 0 2px 8px #000; }
 .merry-story .story-copy { background: linear-gradient(90deg, transparent, #07161bc9 30%); padding: 12px; }
 @media (max-width: 700px) {
   .merry-section { min-height: 600px; }
   .merry-art { inset: 10% 0 43%; }
-  .merry-ocean { top: 47%; }
+  .merry-wave-layer { height: 50%; }
   .merry-story { inset: auto 6% 10%; display: block; }
   .merry-story .story-copy { background: none; padding: 0; }
 }
