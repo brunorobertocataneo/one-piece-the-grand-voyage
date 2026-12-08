@@ -1,12 +1,13 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export function MerryScene() {
+  const [imageStatus, setImageStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const section = useRef<HTMLElement>(null)
   const ship = useRef<HTMLDivElement>(null)
   const opening = useRef<HTMLDivElement>(null)
@@ -17,14 +18,14 @@ export function MerryScene() {
     const context = gsap.context(() => {
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.set(ship.current, { xPercent: -85, y: 45, rotation: -6, opacity: 0 })
+        gsap.set(ship.current, { xPercent: 110, y: 45, rotation: 6, opacity: 0 })
         gsap.set(story.current, { opacity: 0, y: 24 })
         const timeline = gsap.timeline({
           scrollTrigger: { trigger: section.current, start: 'top top', end: '+=180%', pin: true, scrub: true, invalidateOnRefresh: true },
         })
         timeline.to(opening.current, { opacity: 0, duration: .2 }, .08)
           .to(ship.current, { xPercent: 0, y: 0, rotation: 0, opacity: 1, duration: .64, ease: 'power1.out' }, .12)
-          .to(ocean.current, { x: -65, duration: 1, ease: 'none' }, 0)
+          .to(ocean.current, { x: 65, duration: 1, ease: 'none' }, 0)
           .to(story.current, { opacity: 1, y: 0, duration: .25, ease: 'none' }, .75)
         return () => timeline.scrollTrigger?.kill()
       })
@@ -40,7 +41,8 @@ export function MerryScene() {
       <div className="scene-opening merry-opening" ref={opening}><span>O PRIMEIRO NAVIO</span><p>Uma casa.<br />Um mar de possibilidades.</p></div>
       <div className="merry-ocean" ref={ocean} aria-hidden="true"><i /><i /><i /></div>
       <div className="merry-art" ref={ship}>
-        <svg viewBox="0 0 960 550" role="img" aria-label="Ilustração do Going Merry, navio de madeira com proa de carneiro e vela dos Chapéus de Palha">
+        {imageStatus !== 'error' && <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/going-merry.webp`} alt="Going Merry, o primeiro navio dos Chapéus de Palha" onLoad={() => setImageStatus('ready')} onError={() => setImageStatus('error')} style={{ position: 'absolute', inset: 0, margin: 'auto', width: '100%', height: '100%', objectFit: 'contain', visibility: imageStatus === 'ready' ? 'visible' : 'hidden', filter: 'drop-shadow(0 16px 20px #0008)' }} />}
+        <svg style={{ visibility: imageStatus === 'ready' ? 'hidden' : 'visible' }} viewBox="0 0 960 550" role="img" aria-label="Ilustração do Going Merry, navio de madeira com proa de carneiro e vela dos Chapéus de Palha">
           <defs>
             <linearGradient id="merry-wood" x2=".2" y2="1"><stop stopColor="#d39b53"/><stop offset=".48" stopColor="#97502d"/><stop offset="1" stopColor="#48261d"/></linearGradient>
             <linearGradient id="merry-sail" x2="1" y2=".8"><stop stopColor="#fff8dc"/><stop offset="1" stopColor="#c8ad7d"/></linearGradient>
