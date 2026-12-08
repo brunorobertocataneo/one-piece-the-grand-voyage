@@ -64,7 +64,7 @@ export function RobinScene() {
       </div>
       <div className="robin-art">
         <div className="robin-fan" ref={fan} aria-hidden="true">
-          {angles.map((angle) => <div className="robin-arm-anchor" key={angle}><div className="robin-arm" style={{ '--angle': `${angle}deg` } as CSSProperties}><img className={angle < 0 ? 'robin-arm-mirrored' : undefined} src="/images/robin-arm.png" alt="" /></div></div>)}
+          {angles.map((angle) => <div className="robin-arm-anchor" key={angle}><div className="robin-arm" style={{ '--angle': `${angle}deg` } as CSSProperties}><img className={angle < 0 ? 'robin-arm-mirrored' : undefined} src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/robin-arm.png`} alt="" /></div></div>)}
         </div>
         <img className="robin-portrait" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-sZDCS3GHy4wTcogJZjrqnN2Ubug0cR.png" alt="Nico Robin de chapéu e casaco branco" />
       </div>
