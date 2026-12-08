@@ -248,3 +248,25 @@ h1 > span:first-of-type { color: var(--gold); }
  .brook-story .story-copy, .jinbe-story .story-copy { background: none; padding: 0; margin-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .brook-slash { display: none; } .jinbe-wave { display: none; } }
+
+/* Going Merry — an interlude between the crew chapters. */
+.merry-section { height: 100svh; min-height: 540px; position: relative; isolation: isolate; overflow: hidden; background: #07161b; }
+.merry-sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 72% 26%, #405e64 0%, #172d36 32%, #07161b 72%); }
+.merry-sky::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #07161b 0%, transparent 46%); }
+.merry-opening { top: 23%; }
+.merry-ocean { position: absolute; z-index: 1; inset: 64% -12% 0; background: linear-gradient(180deg, #29515a 0%, #102c37 42%, #07161b 100%); overflow: hidden; }
+.merry-ocean i { position: absolute; left: -10%; width: 120%; height: 18%; border-top: 2px solid #77b6bb65; border-radius: 50%; transform: rotate(-3deg); }
+.merry-ocean i:nth-child(1) { top: 12%; }
+.merry-ocean i:nth-child(2) { top: 33%; transform: rotate(3deg); }
+.merry-ocean i:nth-child(3) { top: 57%; }
+.merry-art { position: absolute; z-index: 2; inset: 6% 8% 17%; display: grid; place-items: center; pointer-events: none; }
+.merry-art svg { display: block; width: 100%; height: 100%; max-width: 1120px; overflow: visible; filter: drop-shadow(0 16px 20px #0008); }
+.merry-story { position: absolute; z-index: 3; inset: auto 6% 11%; display: flex; justify-content: space-between; align-items: end; gap: 30px; text-shadow: 0 2px 20px #000, 0 2px 8px #000; }
+.merry-story .story-copy { background: linear-gradient(90deg, transparent, #07161bc9 30%); padding: 12px; }
+@media (max-width: 700px) {
+  .merry-section { min-height: 600px; }
+  .merry-art { inset: 10% 0 43%; }
+  .merry-ocean { top: 47%; }
+  .merry-story { inset: auto 6% 10%; display: block; }
+  .merry-story .story-copy { background: none; padding: 0; }
+}
