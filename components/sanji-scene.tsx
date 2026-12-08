@@ -48,7 +48,7 @@ export function SanjiScene() {
       <div className="scene-opening sanji-opening" ref={opening}><span>O COZINHEIRO</span><p>Um sonho que arde.<br />Um mar por descobrir.</p></div>
       <div className="sanji-art">
         <div className="sanji-portrait" ref={portrait}><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-Mj7louWF1bJKiCkU7wO2LoeGGx4SuF.png" alt="Sanji, de terno preto, executa um chute no ar" /></div>
-        <div className="sanji-flames" ref={flames} aria-hidden="true"><img src="/images/sanji-flames.png" alt="" /></div>
+        <div className="sanji-flames" ref={flames} aria-hidden="true"><img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sanji-flames.png`} alt="" /></div>
       </div>
       <div className="sanji-story" ref={story}>
         <div className="story-heading"><span className="story-label">CAPÍTULO 05 <span>／</span> O COZINHEIRO</span><h2 id="sanji-title"><em>SANJI</em></h2></div>
