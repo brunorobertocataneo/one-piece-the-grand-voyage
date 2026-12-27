@@ -36,8 +36,9 @@ h1 { margin: 0; font-family: var(--font-display), sans-serif; font-size: clamp(8
 .crew-route a { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 0 4px 4px 0; font-size: 13px; color: rgba(244,240,229,.75); transition: color .2s; }
 .crew-step { position: relative; display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid rgba(244,240,229,.45); border-radius: 50%; background: var(--ink); font-family: var(--font-display), sans-serif; font-size: 15px; line-height: 1; color: var(--paper); transition: background .2s, border-color .2s, color .2s; }
 .crew-route li:first-child .crew-step { border-color: var(--gold); color: var(--gold); }
-.crew-route a:hover { color: var(--paper); }
-.crew-route a:hover .crew-step { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.crew-route a:hover, .crew-route a:focus-visible { color: var(--paper); }
+.crew-route a:focus-visible { outline-offset: -2px; }
+.crew-route a:hover .crew-step, .crew-route a:focus-visible .crew-step { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 .luffy-section { height: 100svh; min-height: 500px; position: relative; overflow: hidden; background: var(--black); }
 .scene-top, .scene-bottom { position: absolute; z-index: 4; left: 6%; right: 6%; display: flex; justify-content: space-between; color: rgba(244,240,229,.65); font-size: 9px; }
 .scene-top { top: 35px; }.scene-bottom { bottom: 35px; }
